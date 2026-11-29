@@ -20,7 +20,7 @@
     $games = [];
 
     $usersstatus = "";
-    $historystatus = "";
+    $gamesstatus = "";
     $selecteduid = $_GET["uid"] ?? "";
 
     $ch = require __DIR__ . "/../curlinit.php";
@@ -97,7 +97,8 @@
 
     <form method="GET">
         <input type="hidden" name="uid" class="dropdown-value" value="<?= $selecteduid ?>">
-        <div>
+
+        <div class ="dropdown-row">
             <p id="users"><?= $usersstatus ?></p>
 
             <div class="dropdown">
