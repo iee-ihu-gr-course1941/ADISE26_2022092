@@ -1,6 +1,6 @@
 <?php
     //works 
-    //TODO complete this file with color choice etc.
+    //TODO handle player trying to join his own game
     //join works
 
     ini_set('display_errors', 1);
@@ -49,7 +49,11 @@
             if(empty($data)){
                 $createstatus = "Error Creating Game";
             }else{
-                $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
+                if(empty($data["game"])){
+                    $createstatus = "Error Creating Game";
+                }else{
+                    $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
+                }
             }
             
         }elseif($action === "join"){
@@ -76,9 +80,13 @@
                 $data = json_decode($response, true);
 
                 if(empty($data)){
-                    $joinstatus = "Error Joining Game";
+                    $createstatus = "Error Joining Game";
                 }else{
-                    $joinstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
+                    if(empty($data["game"])){
+                        $createstatus = "Error Joining Game";
+                    }else{
+                        $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
+                    }
                 }
             }
         }
@@ -158,10 +166,12 @@
                 <div class="dropdown-content dropdownmenu">
                     <?php foreach($games as $game):?>
                         <?php if(is_array($game) && isset($game["id"])): ?>
-                            <p class="dropdown-item" data-id="<?= $game["id"]?>">
-                                Game #<?=(string) $game["id"] ?>
-                                - Status:<?= $game["status"] ?>
-                            </p>
+                            <?php if($game["red"] !== $uid && $game["blue"] !== $uid): ?>
+                                <p class="dropdown-item" data-id="<?= $game["id"]?>">
+                                    Game #<?=(string) $game["id"] ?>
+                                    - Status:<?= $game["status"] ?>
+                                </p>
+                            <?php endif;?>
                         <?php endif; ?>
                     <?php endforeach; ?>
                 </div>
