@@ -46,14 +46,13 @@
             curl_close($ch);
             
             $data = json_decode($response, true);
+
             if(empty($data)){
                 $createstatus = "Error Creating Game";
+            }elseif(empty($data["game"])){
+                $createstatus = $data["message"];
             }else{
-                if(empty($data["game"])){
-                    $createstatus = "Error Creating Game";
-                }else{
-                    $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
-                }
+                $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
             }
             
         }elseif($action === "join"){
@@ -81,12 +80,10 @@
 
                 if(empty($data)){
                     $createstatus = "Error Joining Game";
+                }elseif(empty($data["game"])){
+                    $createstatus = $data["message"];
                 }else{
-                    if(empty($data["game"])){
-                        $createstatus = "Error Joining Game";
-                    }else{
-                        $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
-                    }
+                    $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
                 }
             }
         }
