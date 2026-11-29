@@ -71,7 +71,7 @@ function getWallElements(notation) {
         return [
             document.querySelector(`.groove-h[data-wall="${col}${row}h"]`),
             document.querySelector(`.groove-h[data-wall="${nextCol}${row}h"]`),
-            document.querySelector(`.groove-x[data-cross="${col}${row}"]`)
+            document.querySelector(`.groove-x[data-cross="${col}${row+1}"]`)
         ];
     }
     return [];
