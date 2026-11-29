@@ -27,3 +27,69 @@
     gap: 24px;
     align-items: flex-start;
 }
+/* board */
+.board-wrapper {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    margin-top: 16px;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(8, 48px 12px) 48px;
+    grid-template-rows: repeat(8, 48px 12px) 48px;
+    background: #5c3a21;
+    padding: 12px;
+    border-radius: 6px;
+    user-select: none;
+}
+
+.cell {
+    background: #d9a773;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    position: relative;
+}
+
+.cell:hover {
+    background: #e5b887;
+}
+
+.groove-v, .groove-h {
+    background: transparent;
+    cursor: pointer;
+}
+
+.groove-v:hover, .groove-h:hover {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+.groove-x {
+    background: transparent;
+}
+
+        
+.wall-placed {
+    background: #f4d03f !important;
+}
+
+.pawn-r, .pawn-b {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+}
+
+.pawn-r { 
+    background: rgb(255, 0, 0); 
+}
+        
+.pawn-b { 
+    background: rgb(0, 0, 255); 
+}
