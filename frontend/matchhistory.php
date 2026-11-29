@@ -105,11 +105,13 @@
                     <button type="button" class="dropdownbtn">Users</button>
                     <button type="submit">Show History</button>
                     <div class="dropdown-content dropdownmenu always-open">
+                        <?php $i = 0?>
                         <?php foreach($users as $user):?>
                             <p class="dropdown-item" data-id="<?= $user["uid"] ?>"> 
                                 <?= $user["uid"] ?>,
                                 Wins: <?= $user["wins"] ?> 
                             </p>
+                            <?php $i++ ?>
                         <?php endforeach;  ?>
                     </div>
                 </div>

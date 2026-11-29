@@ -31,16 +31,20 @@ for (let r = 0; r < 17; r++) {
             div.dataset.coord = coord;
             div.addEventListener('click', () => sendMove(coord));
         } else if (isEvenRow && !isEvenCol) {
+            const wallCoord = `${colLetter}${rowNum}v`;
             div.className = 'groove-v';
-            div.dataset.wall = `${colLetter}${rowNum}v`;
-            div.addEventListener('click', () => sendMove(`${colLetter}${rowNum}v`));
+            div.dataset.wall = wallCoord;
+            div.addEventListener('click', () => sendMove(wallCoord));
         } else if (!isEvenRow && isEvenCol) {
+            const hRowNum = 9 - Math.ceil(r / 2);
+            const wallCoord = `${colLetter}${hRowNum}h`;
             div.className = 'groove-h';
-            div.dataset.wall = `${colLetter}${rowNum}h`;
-            div.addEventListener('click', () => sendMove(`${colLetter}${rowNum}h`));
+            div.dataset.wall = wallCoord;
+            div.addEventListener('click', () => sendMove(wallCoord));
         } else {
+            const hRowNum = 9 - Math.ceil(r / 2);
             div.className = 'groove-x';
-            div.dataset.cross = `${colLetter}${rowNum}`;
+            div.dataset.cross = `${colLetter}${hRowNum}`;
         }
 
         boardEl.appendChild(div);
@@ -69,8 +73,12 @@ function renderBoard(state) {
         }
     }
 
-    if (Array.isArray(state.walls)) {
-        state.walls.forEach(w => highlightWall(w, true));
+    if (Array.isArray(state.hWalls)) {
+        state.hWalls.forEach(sq => highlightWall(`${sq}h`, true));
+    }
+
+    if (Array.isArray(state.vWalls)) {
+        state.vWalls.forEach(sq => highlightWall(`${sq}v`, true));
     }
 }
 
@@ -82,7 +90,7 @@ function highlightWall(notation, placed = false) {
 
     if (dir === 'v') {
         const g1 = document.querySelector(`.groove-v[data-wall="${col}${row}v"]`);
-        const g2 = document.querySelector(`.groove-v[data-wall="${col}${row - 1}v"]`);
+        const g2 = document.querySelector(`.groove-v[data-wall="${col}${row + 1}v"]`);
         const cross = document.querySelector(`.groove-x[data-cross="${col}${row}"]`);
         [g1, g2, cross].forEach(el => el && placed && el.classList.add('wall-placed'));
     } else if (dir === 'h') {
@@ -96,11 +104,22 @@ function highlightWall(notation, placed = false) {
 
 async function sendMove(move) {
     document.getElementById('selected-move').textContent = move;
-    console.log('Sending move:', move);
+    document.getElementById('action-input').value = 'move';
+    document.getElementById('move-input').value = move;
+    document.getElementById('game-form').submit();
+}
+
+const forfeitBtn = document.getElementById('forfeit-btn');
+if (forfeitBtn) {
+    forfeitBtn.addEventListener('click', () => {
+        document.getElementById('action-input').value = 'forfeit';
+        document.getElementById('game-form').submit();
+    });
 }
 
 renderBoard({
-    redPos: 'e1',
-    bluePos: 'e9',
-    walls: ['e2v', 'c4h']
+    redPos: boardEl.dataset.red || 'e1',
+    bluePos: boardEl.dataset.blue || 'e9',
+    hWalls: boardEl.dataset.hwalls ? boardEl.dataset.hwalls.split(',') : [],
+    vWalls: boardEl.dataset.vwalls ? boardEl.dataset.vwalls.split(',') : []
 });

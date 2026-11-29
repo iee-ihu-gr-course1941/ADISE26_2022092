@@ -8,6 +8,114 @@
     $uid = $_SESSION["uid"] ?? "";
     $token = $_SESSION["token"] ?? "";
     require_once __DIR__ . "/../config.php";
+
+    $statusmsg = "";
+    $game = null;
+
+    if($_SERVER["REQUEST_METHOD"] === "POST"){
+        $action = $_POST["action"] ?? "";
+
+        if($action === "move" && !empty($_POST["move"])){
+
+            $ch = require __DIR__ . "/../curlinit.php";
+
+            curl_setopt_array($ch, [
+                CURLOPT_URL => "$apiurl/play",
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => json_encode(["move" => $_POST["move"]]),
+                CURLOPT_HTTPHEADER => [
+                    "Accept: application/json",
+                    "Content-Type: application/json",
+                    "X-Token: $token"
+                ]
+            ]);
+
+            $response = curl_exec($ch);
+            $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+
+            $data = json_decode($res, true);
+            $statusmsg = $data["message"] ?? "Move submitted";
+
+            if(!empty($data["game"])){
+                $game = $data["game"];
+            }
+        }elseif ($action === "forfeit" && !empty($_POST["id"])){
+            $gameid = $_POST["id"];
+
+            $ch = require __DIR__ . "/../curlinit.php";
+
+            curl_setopt_array($ch, [
+                CURLOPT_URL => "$apiurl/play/$gameid",
+                CURLOPT_CUSTOMREQUEST => "PATCH",
+                CURLOPT_HTTPHEADER => [
+                    "Accept: application/json",
+                    "X-Token: $token"
+                ]
+            ]);
+
+            $response = curl_exec($ch);
+            curl_close($ch);
+
+            $data = json_decode($res, true);
+            $statusmsg = $data["message"];
+
+            if(!empty($data["game"])){
+                $game = $data["game"];
+            }
+        }
+    }
+
+    if($game === null){
+        $ch = require __DIR__ . "/../curlinit.php";
+
+        curl_setopt_array($ch, [
+            CURLOPT_URL => "$apiurl/play",
+            CURLOPT_HTTPHEADER => [
+                "Accept: application/json",
+                "X-Token: $token" 
+            ]
+        ]);
+
+        $response = curl_exec($ch);
+        $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+
+        $data = json_decode($response, true);
+
+        if($httpcode === 200 && !empty($data["game"])){
+            $game = $data["game"];
+
+            if(empty($statusmsg)){
+                $statusmsg = "Game #{$game['id']} ({$game['status']})";
+            }
+        }elseif(empty($statusmsg)){
+            $statusmsg = $data["message"];
+        }
+    }
+
+    $boardStateStr = $game["board_state"] ?? "e1/e9 - - r 10/10";
+    $parts = explode(" ", trim($boardStateStr));
+    [$redPos, $bluePos] = explode("/", $parts[0] ?? "e1/e9");
+    $hWalls = ($parts[1] ?? "-") === "-" ? [] : explode(",", $parts[1]);
+    $vWalls = ($parts[2] ?? "-") === "-" ? [] : explode(",", $parts[2]);
+    $activeColor = $parts[3] ?? "r";
+    [$redWalls, $blueWalls] = explode("/", $parts[4] ?? "10/10");
+
+    $turnLabel = "-";
+    if ($game) {
+        $turnPlayer = ($activeColor === "r") ? ($game["red"] ?? "Waiting...") : ($game["blue"] ?? "Waiting...");
+        $colorName = ($activeColor === "r") ? "Red" : "Blue";
+        $turnLabel = "$colorName ($turnPlayer)";
+    }
+
+    $jsState = [
+        "redPos" => $redPos,
+        "bluePos" => $bluePos,
+        "hWalls" => $hWalls,
+        "vWalls" => $vWalls
+    ];
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -30,13 +138,16 @@
     <div class="board-wrapper">
         <div class="board-coords">
             <div class="row-labels" id="row-labels"></div>
-            <div id="board"></div>
-            <div></div>
+            <div id="board">
+                data-red="<?=$redPos ?>"
+                data-blue="<?= $bluePos ?>"
+                data-hwalls="<?= implode(',', $hWalls) ?>"
+                data-vwalls="<?= implode(',', $vWalls) ?>">
+            </div>
             <div class="col-labels" id="col-labels"></div>
         </div>
 
         <div>
-            <p id="status">Loading game...</p>
             <p>Turn: <strong id="turn">-</strong></p>
             <p>Red Walls: <span id="red-walls">10</span> | Blue Walls: <span id="blue-walls">10</span></p>
             <p>Selected Move: <strong id="selected-move">-</strong></p>

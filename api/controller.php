@@ -432,7 +432,7 @@
                 return;
             }
 
-            if($game["status"] !== "playing"){
+            if($method !== "GET" && $game["status"] !== "playing"){
                 http_response_code(409);
                 echo json_encode(["message" => "This game is not in play"]);
                 return;
@@ -551,6 +551,16 @@
                             "game" => $updgame
                         ]);
                         break;
+
+                    case "GET":
+
+                        http_response_code(200);
+                        echo json_encode([
+                            "message" => "Active game fetched",
+                            "game" => $game
+                        ]);
+                        break;
+
                     default:
                         http_response_code(405);
                         header("Allow: POST");
