@@ -109,7 +109,21 @@
 
                     case "GET":
                         $users = $this->gateway->getAllUsers();
-                        echo json_encode($users);
+
+                        if(!$users){
+                            http_response_code(200);
+                            echo json_encode([
+                                "message" => "There are no registered users",
+                                "users" => $users
+                            ]);
+                            return;
+                        }
+
+                        http_response_code(200);
+                        echo json_encode([
+                            "message" => "Users Fetched",
+                            "users" => $users
+                        ]);
                         break;
                     default:
                         http_response_code(405);
