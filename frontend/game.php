@@ -47,10 +47,11 @@
 
             curl_setopt_array($ch, [
                 CURLOPT_URL => "$apiurl/play/$gameid",
-                CURLOPT_CUSTOMREQUEST => "PATCH",
+                CURLOPT_POST => true,
                 CURLOPT_HTTPHEADER => [
                     "Accept: application/json",
-                    "X-Token: $token"
+                    "X-Token: $token",
+                    "X-HTTP-Method-Override: PATCH"
                 ]
             ]);
 
@@ -94,6 +95,15 @@
         }
     }
 
+    if (isset($_GET["poll"])) {
+        header("Content-Type: application/json; charset=UTF-8");
+        echo json_encode([
+            "status" => $game["status"] ?? "none",
+            "board_state" => $game["board_state"] ?? ""
+        ]);
+        exit;
+    }
+
     $boardStateStr = $game["board_state"] ?? "e1/e9 - - r 10/10";
     $parts = explode(" ", trim($boardStateStr));
     [$redPos, $bluePos] = explode("/", $parts[0] ?? "e1/e9");
@@ -103,6 +113,14 @@
     [$redWalls, $blueWalls] = explode("/", $parts[4] ?? "10/10");
 
     $turnLabel = "-";
+
+    $isMyTurn = false;
+    if ($game && ($game["status"] ?? "") === "playing") {
+        $isMyTurn = ($activeColor === "r" && ($game["red"] ?? "") === $uid)
+                 || ($activeColor === "b" && ($game["blue"] ?? "") === $uid);
+    }
+    $shouldPoll = $game && in_array($game["status"] ?? "", ["waiting", "playing"], true) && !$isMyTurn;
+
     if ($game) {
         $turnPlayer = ($activeColor === "r") ? ($game["red"] ?? "Waiting...") : ($game["blue"] ?? "Waiting...");
         $colorName = ($activeColor === "r") ? "Red" : "Blue";
@@ -141,8 +159,11 @@
             <div id="board"
                 data-red="<?=$redPos ?>"
                 data-blue="<?= $bluePos ?>"
-                data-hwalls="<?= implode(',', $hWalls) ?>"
-                data-vwalls="<?= implode(',', $vWalls) ?>">
+                data-hwalls="<?= implode(",", $hWalls) ?>"
+                data-vwalls="<?= implode(",", $vWalls) ?>"
+                data-state="<?= $boardStateStr ?>"
+                data-status="<?= $game['status'] ?? "" ?>"
+                data-poll="<?= $shouldPoll ? '1' : '0' ?>">
             </div>
             <div></div>
             <div class="col-labels" id="col-labels"></div>
@@ -164,5 +185,6 @@
     </div>
 
     <script src="board.js"></script>
+    <script src="poll.js"></script>
 </body>
 </html>
