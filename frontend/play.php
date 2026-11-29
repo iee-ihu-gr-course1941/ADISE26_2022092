@@ -48,11 +48,10 @@
             }elseif(empty($data["game"])){
                 $createstatus = $data["message"];
             }else{
-                $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
+                header("Location: game.php");
+                exit;
             }
 
-            header("Locaton: game.php");
-            
         }elseif($action === "join"){
             $gameid = $_POST["gameid"] ?? "";
 
@@ -62,11 +61,10 @@
             }else{
                 curl_setopt_array($ch, [
                     CURLOPT_URL => "$apiurl/games/$gameid",
-                    CURLOPT_POST => true,
+                    CURLOPT_CUSTOMREQUEST => "PATCH",
                     CURLOPT_HTTPHEADER => [
                         "Content-Type: application/json",
                         "X-Token: $token",
-                        "X-HTTP-Method-Override: PATCH"
                     ]
                 ]);
 
@@ -77,11 +75,12 @@
                 $data = json_decode($response, true);
 
                 if(empty($data)){
-                    $createstatus = "Error Joining Game";
+                    $joinstatus = "Error Joining Game";
                 }elseif(empty($data["game"])){
-                    $createstatus = $data["message"];
+                    $joinstatus = $data["message"];
                 }else{
-                    $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
+                    header("Location: game.php");
+                    exit;
                 }
             }
         }

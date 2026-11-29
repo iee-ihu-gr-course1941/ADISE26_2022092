@@ -94,7 +94,7 @@
         }
     }
 
-    $boardStateStr = $game["board_state"] ?? "e1/e9 - - r 10/10";
+    $boardStateStr = $game["board_state"];
     $parts = explode(" ", trim($boardStateStr));
     [$redPos, $bluePos] = explode("/", $parts[0] ?? "e1/e9");
     $hWalls = ($parts[1] ?? "-") === "-" ? [] : explode(",", $parts[1]);
