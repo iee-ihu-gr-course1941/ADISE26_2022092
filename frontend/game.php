@@ -15,7 +15,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quoridor Board</title>
-    <link rel="stylesheet" href="style.css?v=<?= filemtime('style.css') ?>">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -44,6 +44,6 @@
         </div>
     </div>
 
-    <script src="board.js?v=<?= filemtime('board.js') ?>"></script>
+    <script src="board.js"></script>
 </body>
 </html>
