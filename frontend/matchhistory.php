@@ -16,7 +16,7 @@
 
     $ch = require __DIR__ . "/../curlinit.php";
 
-    $games = [];
+    $users = [];
 
     curl_setopt_array($ch, [
             CURLOPT_URL => "$apiurl/users",
@@ -35,7 +35,7 @@
 
     if(empty($data)){
         $usersstatus = "Error Fetching Users";
-    }elseif(empty($data["game"])){
+    }elseif(empty($data["users"])){
         $usersstatus = $data["message"];
     }else{
         $usersstatus = $data["message"];
@@ -73,7 +73,7 @@
                 <button type="button" class="dropdownbtn">Color</button>
                 <div class="dropdown-content dropdownmenu">
                     <?php foreach($users as $user):?>
-                        <p class="dropdown-item" data-id="<?= $users["uid"] ?>"></p>
+                        <p class="dropdown-item" data-id="<?= $users["uid"] ?>"> <?= $users["uid"] ?> </p>
                     <?php endforeach;  ?>
                 </div>
             </div>
