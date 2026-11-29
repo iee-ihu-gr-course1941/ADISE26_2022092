@@ -59,12 +59,11 @@
     <div>
         <a href="home.php">Home</a>
         <a href="play.php">Play</a>
-        <a href="matchhistoy.php">Match History</a>
+        <a href="matchhistory.php">Match History</a>
         <a href="about.php">About</a>
     </div>
 
     <form id="createform" method="POST">
-        <input type="hidden" name="color" class="dropdown-value" value="">
         <div>
             <button>Users</button>
             <p id="users"><?= $usersstatus ?></p>
@@ -73,7 +72,7 @@
                 <button type="button" class="dropdownbtn">Color</button>
                 <div class="dropdown-content dropdownmenu">
                     <?php foreach($users as $user):?>
-                        <p class="dropdown-item" data-id="<?= $users["uid"] ?>"> <?= $users["uid"] ?> </p>
+                        <p class="dropdown-item" data-id="<?= $user["uid"] ?>"> <?= $user["uid"] ?> </p>
                     <?php endforeach;  ?>
                 </div>
             </div>
