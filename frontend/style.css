@@ -6,6 +6,8 @@
 .dropdown-content {
     display: none;
     position: absolute;
+    min-width: 160px;
+    border: 1px solid;
 }
 
 .dropdown-content.show {
