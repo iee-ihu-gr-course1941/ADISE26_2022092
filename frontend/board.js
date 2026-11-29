@@ -38,7 +38,8 @@ for (let r = 0; r < 17; r++) {
             div.addEventListener('mouseleave', () => previewWall(wallCoord, false));
             div.addEventListener('click', () => sendMove(wallCoord));
         } else if (!isEvenRow && isEvenCol) {
-            const wallCoord = `${colLetter}${rowNum}h`;
+            const hRowNum = 9 - Math.ceil(r / 2);
+            const wallCoord = `${colLetter}${hRowNum}h`;
             div.className = 'groove-h';
             div.dataset.wall = wallCoord;
             div.addEventListener('mouseenter', () => previewWall(wallCoord, true));
