@@ -1,6 +1,8 @@
 <?php 
     //ini_set('display_errors', 1);
     //error_reporting(E_ALL);
+    //TODO select a user and get his matchhistory
+    //TODO otherwise display entire match history
     
     session_start();
 
@@ -14,35 +16,65 @@
 
     require_once __DIR__ . "/../config.php";
 
+    $users = [];
+    $games = [];
+
+    $usersstatus = "";
+    $historystatus = "";
+    $selecteduid = $_GET["uid"] ?? "";
+
     $ch = require __DIR__ . "/../curlinit.php";
 
-    $users = [];
-
     curl_setopt_array($ch, [
-            CURLOPT_URL => "$apiurl/users",
-            CURLOPT_HTTPHEADER => [
-                "Content-Type: application/json",
-                "X-Token: $token"
-            ],
+        CURLOPT_URL => "$apiurl/users",
+        CURLOPT_HTTPHEADER => [
+            "Accept: application/json",
+            "X-Token: $token"
+        ]
     ]);
 
     $response = curl_exec($ch);
-    $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-
+    $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
     curl_close($ch);
 
     $data = json_decode($response, true);
 
-    if(empty($data)){
+    if($httpcode !== 200){
         $usersstatus = "Error Fetching Users";
-    }elseif(empty($data["users"])){
-        $usersstatus = $data["message"];
     }else{
         $usersstatus = $data["message"];
-        $users = $data["users"];
+        if(!empty($data["users"])){
+            $users = $data["users"];
+        }
     }
 
+    $ch = require __DIR__ . "/../curlinit.php";
+    $gamesurl = !empty($selecteduid) ? "$apiurl/matchhistory/" . urlencode($selecteduid) : "$apiurl/matchhistory";
     
+    curl_setopt_array($ch, [
+            CURLOPT_URL => $gamesurl,
+            CURLOPT_HTTPHEADER => [
+                "Accept: application/json",
+                "X-Token: $token"
+            ],
+    ]);
+
+    $gamesresponse = curl_exec($ch);
+    $gameshttpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+    curl_close($ch);
+
+    $gamesdata = json_decode($gamesresponse, true);
+
+    if($gameshttpcode !== 200){
+        $gamesstatus = "Error Fetching Users";
+    }else{
+        $gamesstatus = $gamesdata["message"];
+        if(!empty($gamesdata["games"])){
+            $games = $gamesdata["games"];
+        }
+    }
+
 ?>
 
 <!DOCTYPE html>
@@ -63,7 +95,8 @@
         <a href="about.php">About</a>
     </div>
 
-    <form id="createform" method="POST">
+    <form method="GET">
+        <input type="hidden" name="uid" class="dropdown-value" value="<?= $selecteduid ?>">
         <div>
             <p id="users"><?= $usersstatus ?></p>
 
@@ -71,7 +104,30 @@
                 <button type="button" class="dropdownbtn">Users</button>
                 <div class="dropdown-content dropdownmenu">
                     <?php foreach($users as $user):?>
-                        <p class="dropdown-item" data-id="<?= $user["uid"] ?>"> <?= $user["uid"] ?> </p>
+                        <p class="dropdown-item" data-id="<?= $user["uid"] ?>"> 
+                            <?= $user["uid"] ?>,
+                            Wins: <?= $user["wins"] ?> 
+                        </p>
+                    <?php endforeach;  ?>
+                </div>
+            </div>
+
+            <button type="submit">Show History</button>
+
+            <p id="history"><?= $gamesstatus ?></p>
+
+            <div class="dropdown">
+                <button type="button" class="dropdownbtn">Games</button>
+                <div class="dropdown-content dropdownmenu">
+                    <?php foreach($games as $game):?>
+                        <p class="dropdown-item"> 
+                            Game ID: <?= $game["id"] ?>,
+                            Status: <?= $game["status"] ?>,
+                            Created At: <?= $game["created_at"] ?>,
+                            Red: <?= $game["red"] ?>,
+                            Blue: <?= $game["blue"] ?>,
+                            Winner: <?= $game["winner"] ?>
+                        </p>
                     <?php endforeach;  ?>
                 </div>
             </div>

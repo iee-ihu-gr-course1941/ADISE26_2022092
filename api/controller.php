@@ -114,7 +114,6 @@
                             http_response_code(200);
                             echo json_encode([
                                 "message" => "There are no registered users",
-                                "users" => $users
                             ]);
                             return;
                         }
