@@ -34,7 +34,7 @@
             $httpcode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
             curl_close($ch);
 
-            $data = json_decode($res, true);
+            $data = json_decode($response, true);
             $statusmsg = $data["message"] ?? "Move submitted";
 
             if(!empty($data["game"])){
@@ -57,7 +57,7 @@
             $response = curl_exec($ch);
             curl_close($ch);
 
-            $data = json_decode($res, true);
+            $data = json_decode($response, true);
             $statusmsg = $data["message"];
 
             if(!empty($data["game"])){
@@ -94,7 +94,7 @@
         }
     }
 
-    $boardStateStr = $game["board_state"];
+    $boardStateStr = $game["board_state"] ?? "e1/e9 - - r 10/10";
     $parts = explode(" ", trim($boardStateStr));
     [$redPos, $bluePos] = explode("/", $parts[0] ?? "e1/e9");
     $hWalls = ($parts[1] ?? "-") === "-" ? [] : explode(",", $parts[1]);
@@ -138,20 +138,28 @@
     <div class="board-wrapper">
         <div class="board-coords">
             <div class="row-labels" id="row-labels"></div>
-            <div id="board">
+            <div id="board"
                 data-red="<?=$redPos ?>"
                 data-blue="<?= $bluePos ?>"
                 data-hwalls="<?= implode(',', $hWalls) ?>"
                 data-vwalls="<?= implode(',', $vWalls) ?>">
             </div>
+            <div></div>
             <div class="col-labels" id="col-labels"></div>
         </div>
 
         <div>
-            <p>Turn: <strong id="turn">-</strong></p>
-            <p>Red Walls: <span id="red-walls">10</span> | Blue Walls: <span id="blue-walls">10</span></p>
+            <p id="status"><?= $statusmsg ?></p>
+            <p>Turn: <strong id="turn"><?= $turnLabel ?></strong></p>
+            <p>Red Walls: <span id="red-walls"><?= $redWalls ?></span> | Blue Walls: <span id="blue-walls"><?= $blueWalls ?></span></p>
             <p>Selected Move: <strong id="selected-move">-</strong></p>
             <button type="button" id="forfeit-btn">Forfeit</button>
+
+            <form method="POST" id="game-form">
+                <input type="hidden" name="action" id="action-input" value="move">
+                <input type="hidden" name="move" id="move-input">
+                <input type="hidden" name="id" value="<?= ($game["id"] ?? 0) ?>">
+            </form>
         </div>
     </div>
 
