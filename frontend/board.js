@@ -63,7 +63,7 @@ function getWallElements(notation) {
         return [
             document.querySelector(`.groove-v[data-wall="${col}${row}v"]`),
             document.querySelector(`.groove-v[data-wall="${col}${row + 1}v"]`),
-            document.querySelector(`.groove-x[data-cross="${col}${row}"]`)
+            document.querySelector(`.groove-x[data-cross="${col}${row + 1}"]`)
         ];
     } else if (dir === 'h') {
         const nextCol = cols[colIdx + 1];
