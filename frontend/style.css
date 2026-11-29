@@ -27,6 +27,19 @@
     gap: 24px;
     align-items: flex-start;
 }
+
+.dropdown-content.always-open {
+    display: block;
+    position: static;
+    margin-top: 6px;
+    margin-bottom: 8px;
+}
+
+.dropdown-item.selected {
+    background-color: #d9a773;
+    font-weight: bold;
+}
+
 /* board */
 .board-wrapper {
     display: flex;
