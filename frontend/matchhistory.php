@@ -101,10 +101,9 @@
         <div class ="dropdown-row">
             <div>
                 <p id="users"><?= $usersstatus ?></p>
-                <button type="submit">Show History</button>
-                
                 <div class="dropdown">
                     <button type="button" class="dropdownbtn">Users</button>
+                    <button type="submit">Show History</button>
                     <div class="dropdown-content dropdownmenu always-open">
                         <?php foreach($users as $user):?>
                             <p class="dropdown-item" data-id="<?= $user["uid"] ?>"> 
