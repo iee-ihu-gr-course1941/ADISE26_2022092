@@ -78,22 +78,27 @@
     outline: 2px solid #ffcc00;
 }
 
-.wall-v:hover, .wall-h:hover {
-    background-color: rgb(255, 255, 0);
-}
-
 .groove-v, .groove-h {
     cursor: pointer;
 }
 
-.groove-v:hover, .groove-h:hover,
 .groove-v.preview, .groove-h.preview {
     background-color: rgba(0, 255, 0);
     border-radius: 3px;
 }
 
 .wall-v, .wall-h {
-    background-color: #f4d03f;
+    background-color: #f4d03f !important;
+    border-radius: 3px;
+}
+
+.wall-placed {
+    background-color: #f4d03f !important;
+    border-radius: 3px;
+}
+
+.wall-preview {
+    background-color: rgba(255, 255, 0, 0.7);
     border-radius: 3px;
 }
        

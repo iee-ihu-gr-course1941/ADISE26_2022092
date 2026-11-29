@@ -34,21 +34,52 @@ for (let r = 0; r < 17; r++) {
             const wallCoord = `${colLetter}${rowNum}v`;
             div.className = 'groove-v';
             div.dataset.wall = wallCoord;
+            div.addEventListener('mouseenter', () => previewWall(wallCoord, true));
+            div.addEventListener('mouseleave', () => previewWall(wallCoord, false));
             div.addEventListener('click', () => sendMove(wallCoord));
         } else if (!isEvenRow && isEvenCol) {
-            const hRowNum = 9 - Math.ceil(r / 2);
-            const wallCoord = `${colLetter}${hRowNum}h`;
+            const wallCoord = `${colLetter}${rowNum}h`;
             div.className = 'groove-h';
             div.dataset.wall = wallCoord;
+            div.addEventListener('mouseenter', () => previewWall(wallCoord, true));
+            div.addEventListener('mouseleave', () => previewWall(wallCoord, false));
             div.addEventListener('click', () => sendMove(wallCoord));
         } else {
-            const hRowNum = 9 - Math.ceil(r / 2);
             div.className = 'groove-x';
-            div.dataset.cross = `${colLetter}${hRowNum}`;
+            div.dataset.cross = `${colLetter}${rowNum}`;
         }
 
         boardEl.appendChild(div);
     }
+}
+
+function getWallElements(notation) {
+    const col = notation[0];
+    const row = parseInt(notation[1], 10);
+    const dir = notation[2]; // 'v' or 'h'
+    const colIdx = cols.indexOf(col);
+
+    if (dir === 'v') {
+        return [
+            document.querySelector(`.groove-v[data-wall="${col}${row}v"]`),
+            document.querySelector(`.groove-v[data-wall="${col}${row + 1}v"]`),
+            document.querySelector(`.groove-x[data-cross="${col}${row}"]`)
+        ];
+    } else if (dir === 'h') {
+        const nextCol = cols[colIdx + 1];
+        return [
+            document.querySelector(`.groove-h[data-wall="${col}${row}h"]`),
+            document.querySelector(`.groove-h[data-wall="${nextCol}${row}h"]`),
+            document.querySelector(`.groove-x[data-cross="${col}${row}"]`)
+        ];
+    }
+    return [];
+}
+
+function previewWall(notation, show) {
+    getWallElements(notation).forEach(el => {
+        if (el) el.classList.toggle('wall-preview', show);
+    });
 }
 
 function renderBoard(state) {
@@ -74,31 +105,17 @@ function renderBoard(state) {
     }
 
     if (Array.isArray(state.hWalls)) {
-        state.hWalls.forEach(sq => highlightWall(`${sq}h`, true));
+        state.hWalls.forEach(sq => {
+            const base = sq.trim().replace(/[hv]$/, '');
+            if (base) getWallElements(`${base}h`).forEach(el => el && el.classList.add('wall-placed'));
+        });
     }
 
     if (Array.isArray(state.vWalls)) {
-        state.vWalls.forEach(sq => highlightWall(`${sq}v`, true));
-    }
-}
-
-function highlightWall(notation, placed = false) {
-    const col = notation[0];
-    const row = parseInt(notation[1], 10);
-    const dir = notation[2]; // 'v' or 'h'
-    const colIdx = cols.indexOf(col);
-
-    if (dir === 'v') {
-        const g1 = document.querySelector(`.groove-v[data-wall="${col}${row}v"]`);
-        const g2 = document.querySelector(`.groove-v[data-wall="${col}${row + 1}v"]`);
-        const cross = document.querySelector(`.groove-x[data-cross="${col}${row}"]`);
-        [g1, g2, cross].forEach(el => el && placed && el.classList.add('wall-placed'));
-    } else if (dir === 'h') {
-        const nextCol = cols[colIdx + 1];
-        const g1 = document.querySelector(`.groove-h[data-wall="${col}${row}h"]`);
-        const g2 = document.querySelector(`.groove-h[data-wall="${nextCol}${row}h"]`);
-        const cross = document.querySelector(`.groove-x[data-cross="${col}${row}"]`);
-        [g1, g2, cross].forEach(el => el && placed && el.classList.add('wall-placed'));
+        state.vWalls.forEach(sq => {
+            const base = sq.trim().replace(/[hv]$/, '');
+            if (base) getWallElements(`${base}v`).forEach(el => el && el.classList.add('wall-placed'));
+        });
     }
 }
 
