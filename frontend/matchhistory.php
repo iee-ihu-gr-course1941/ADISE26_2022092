@@ -101,7 +101,8 @@
         <div class ="dropdown-row">
             <div>
                 <p id="users"><?= $usersstatus ?></p>
-
+                <button type="submit">Show History</button>
+                
                 <div class="dropdown">
                     <button type="button" class="dropdownbtn">Users</button>
                     <div class="dropdown-content dropdownmenu always-open">
@@ -114,7 +115,7 @@
                     </div>
                 </div>
                 
-                <button type="submit">Show History</button>
+                
             </div>
             <div>
                 <p id="history"><?= $gamesstatus ?></p>
