@@ -1,10 +1,6 @@
 <?php
-    //works 
-    //TODO handle player trying to join his own game
-    //join works
-
-    ini_set('display_errors', 1);
-    error_reporting(E_ALL);
+    //ini_set('display_errors', 1);
+    //error_reporting(E_ALL);
     
     session_start();
 
@@ -128,6 +124,7 @@
     <div>
         <a href="home.php">Home</a>
         <a href="play.php">Play</a>
+        <a href="matchhistoy.php">Match History</a>
         <a href="about.php">About</a>
     </div>
 
@@ -164,8 +161,8 @@
                     <?php foreach($games as $game):?>
                         <?php if(is_array($game) && isset($game["id"])): ?>
                             <?php if($game["red"] !== $uid && $game["blue"] !== $uid): ?>
-                                <p class="dropdown-item" data-id="<?= $game["id"]?>">
-                                    Game #<?=(string) $game["id"] ?>
+                                <p class="dropdown-item" data-id="<?= $game["id"] ?>">
+                                    Game #<?= (string) $game["id"] ?>
                                     - Status:<?= $game["status"] ?>
                                 </p>
                             <?php endif;?>
