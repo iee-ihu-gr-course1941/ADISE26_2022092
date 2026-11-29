@@ -13,6 +13,11 @@ DELETE DELETE USER: curl -i -X DELETE "https://users.iee.ihu.gr/~michlits/ADISE2
   -H "X-Token: token" \
   -H "Accept: application/json"
 
+DELETE DELETE USER: curl -X POST "https://users.iee.ihu.gr/~michlits/ADISE26_2022092/api/users/{id}" \
+  -H "Accept: application/json" \
+  -H "X-Token: token" \
+  -H "X-HTTP-Method-Override: DELETE"
+
 --GAMES--
 
 POST CREATE GAME: curl -X POST "https://users.iee.ihu.gr/~michlits/ADISE26_2022092/api/games" \
@@ -35,9 +40,19 @@ PATCH UPDATE GAME (JOIN GAME): curl -X PATCH "https://users.iee.ihu.gr/~michlits
   -H "Accept: application/json" \
   -H "X-Token: token"
 
+PATCH UPDATE GAME (JOIN GAME): curl -X POST "https://users.iee.ihu.gr/~michlits/ADISE26_2022092/api/games/{id}" \
+  -H "Accept: application/json" \
+  -H "X-Token: testuser2token" \
+  -H "X-HTTP-Method-Override: PATCH"
+
 DELETE DELETE GAME: curl -i -X DELETE "https://users.iee.ihu.gr/~michlits/ADISE26_2022092/api/games/{id}" \
   -H "X-Token: token" \
   -H "Accept: application/json"
+
+DELETE DELETE GAME: curl -X POST "https://users.iee.ihu.gr/~michlits/ADISE26_2022092/api/games/{id}" \
+  -H "Accept: application/json" \
+  -H "X-Token: testuser1token" \
+  -H "X-HTTP-Method-Override: DELETE"
 
 --MATCH HISTORY--
 
@@ -65,3 +80,8 @@ POST PLAY MOVE: curl -X POST "https://users.iee.ihu.gr/~michlits/ADISE26_2022092
 PATCH FORFEIT: curl -X PATCH "https://users.iee.ihu.gr/~michlits/ADISE26_2022092/api/play/{id}" \
   -H "Accept: application/json" \
   -H "X-Token: token"
+
+curl -X POST "https://users.iee.ihu.gr/~michlits/ADISE26_2022092/api/play/{id}" \
+  -H "Accept: application/json" \
+  -H "X-Token: token" \
+  -H "X-HTTP-Method-Override: PATCH"

@@ -9,13 +9,17 @@ All the end points must include the `X-Token` Header with the token every user r
 | `GET` | `/api/users` | — | Get leaderboard / all users |
 | `GET` | `/api/users/{userid}` | — | Get user profile & wins |
 | `DELETE` | `/api/users/{id}` | — | Delete authenticated user |
+| `DELETE` | `POST` (`X-HTTP-Method-Override: DELETE`) | `/api/users/{id}` | — | Delete authenticated user |
 | `GET` | `/api/games` | — | Get joinable (`waiting`) games |
 | `POST` | `/api/games` | `{"color":"r"}` | Create a new game (`"r"` or `"b"`) |
 | `GET` | `/api/games/{id}` | — | Get a single game |
 | `PATCH` | `/api/games/{id}` | — | Join a waiting game |
 | `DELETE` | `/api/games/{id}` | — | Cancel/delete own waiting game |
+| `PATCH` | `POST` (`X-HTTP-Method-Override: PATCH`) | `/api/games/{id}` | — | Join a waiting game |
+| `DELETE` | `POST` (`X-HTTP-Method-Override: DELETE`) | `/api/games/{id}` | — | Cancel/delete own waiting game |
 | `POST` | `/api/play` | `{"move":"e2"}` | Play a pawn move (`"e2"`) or wall (`"e4h"`, `"e2v"`) |
 | `PATCH` | `/api/play/{id}` | — | Forfeit active game |
+| `PATCH` | `POST` (`X-HTTP-Method-Override: PATCH`) | `/api/play/{id}` | — | Forfeit active game |
 | `GET` | `/api/matchhistory` | — | Get match history |
 | `GET` | `/api/matchhistory/{userid}` | — | Get User match history |
 
