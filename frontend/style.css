@@ -21,3 +21,9 @@
 .dropdown-item:hover {
     cursor: pointer;
 }
+
+.dropdown-row {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+}
