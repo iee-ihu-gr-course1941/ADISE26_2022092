@@ -99,37 +99,40 @@
         <input type="hidden" name="uid" class="dropdown-value" value="<?= $selecteduid ?>">
 
         <div class ="dropdown-row">
-            <p id="users"><?= $usersstatus ?></p>
+            <div>
+                <p id="users"><?= $usersstatus ?></p>
 
-            <div class="dropdown">
-                <button type="button" class="dropdownbtn">Users</button>
-                <div class="dropdown-content dropdownmenu">
-                    <?php foreach($users as $user):?>
-                        <p class="dropdown-item" data-id="<?= $user["uid"] ?>"> 
-                            <?= $user["uid"] ?>,
-                            Wins: <?= $user["wins"] ?> 
-                        </p>
-                    <?php endforeach;  ?>
+                <div class="dropdown">
+                    <button type="button" class="dropdownbtn">Users</button>
+                    <div class="dropdown-content dropdownmenu">
+                        <?php foreach($users as $user):?>
+                            <p class="dropdown-item" data-id="<?= $user["uid"] ?>"> 
+                                <?= $user["uid"] ?>,
+                                Wins: <?= $user["wins"] ?> 
+                            </p>
+                        <?php endforeach;  ?>
+                    </div>
                 </div>
+                
+                <button type="submit">Show History</button>
             </div>
+            <div>
+                <p id="history"><?= $gamesstatus ?></p>
 
-            <button type="submit">Show History</button>
-
-            <p id="history"><?= $gamesstatus ?></p>
-
-            <div class="dropdown">
-                <button type="button" class="dropdownbtn">Games</button>
-                <div class="dropdown-content dropdownmenu">
-                    <?php foreach($games as $game):?>
-                        <p class="dropdown-item"> 
-                            Game ID: <?= $game["id"] ?>,
-                            Status: <?= $game["status"] ?>,
-                            Created At: <?= $game["created_at"] ?>,
-                            Red: <?= $game["red"] ?>,
-                            Blue: <?= $game["blue"] ?>,
-                            Winner: <?= $game["winner"] ?>
-                        </p>
-                    <?php endforeach;  ?>
+                <div class="dropdown">
+                    <button type="button" class="dropdownbtn">Games</button>
+                    <div class="dropdown-content dropdownmenu">
+                        <?php foreach($games as $game):?>
+                            <p class="dropdown-item"> 
+                                Game ID: <?= $game["id"] ?>,
+                                Status: <?= $game["status"] ?>,
+                                Created At: <?= $game["created_at"] ?>,
+                                Red: <?= $game["red"] ?>,
+                                Blue: <?= $game["blue"] ?>,
+                                Winner: <?= $game["winner"] ?>
+                            </p>
+                        <?php endforeach;  ?>
+                    </div>
                 </div>
             </div>
         </div>
