@@ -69,12 +69,32 @@
     position: relative;
 }
 
+.cell:hover {
+    background-color: #e6be8a;
+}
+
+.cell.selected, .cell.highlight {
+    background-color: #ffe082;
+    outline: 2px solid #ffcc00;
+}
+
 .wall-v:hover, .wall-h:hover {
     background-color: rgb(255, 255, 0);
 }
 
 .groove-v, .groove-h {
     cursor: pointer;
+}
+
+.groove-v:hover, .groove-h:hover,
+.groove-v.preview, .groove-h.preview {
+    background-color: rgba(0, 255, 0);
+    border-radius: 3px;
+}
+
+.wall-v, .wall-h {
+    background-color: #f4d03f;
+    border-radius: 3px;
 }
        
 .pawn-r, .pawn-b {
