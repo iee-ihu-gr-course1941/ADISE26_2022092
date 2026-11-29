@@ -65,11 +65,10 @@
 
     <form id="createform" method="POST">
         <div>
-            <button>Users</button>
             <p id="users"><?= $usersstatus ?></p>
 
             <div class="dropdown">
-                <button type="button" class="dropdownbtn">Color</button>
+                <button type="button" class="dropdownbtn">Users</button>
                 <div class="dropdown-content dropdownmenu">
                     <?php foreach($users as $user):?>
                         <p class="dropdown-item" data-id="<?= $user["uid"] ?>"> <?= $user["uid"] ?> </p>
