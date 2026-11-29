@@ -50,6 +50,8 @@
             }else{
                 $createstatus = $data["message"] . " ID: " . (string) $data["game"]["id"];
             }
+
+            header("Locaton: game.php");
             
         }elseif($action === "join"){
             $gameid = $_POST["gameid"] ?? "";
