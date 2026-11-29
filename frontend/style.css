@@ -56,8 +56,11 @@
     position: relative;
 }
 
+.wall-v:hover, .wall-h:hover {
+    background-color: rgb(255, 255, 0);
+}
+
 .groove-v, .groove-h {
-    background: transparent;
     cursor: pointer;
 }
        
