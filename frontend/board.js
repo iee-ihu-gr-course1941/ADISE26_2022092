@@ -1,7 +1,21 @@
 const cols = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i'];
 const boardEl = document.getElementById('board');
+const rowLabelsEl = document.getElementById('row-labels');
+const colLabelsEl = document.getElementById('col-labels');
 
-// Build 9x9 grid 
+for (let r = 9; r >= 1; r--) {
+    const span = document.createElement('span');
+    span.textContent = r;
+    rowLabelsEl.appendChild(span);
+}
+
+cols.forEach(col => {
+    const span = document.createElement('span');
+    span.textContent = col;
+    colLabelsEl.appendChild(span);
+});
+
+//9x9 grid
 for (let r = 0; r < 17; r++) {
     for (let c = 0; c < 17; c++) {
         const div = document.createElement('div');
@@ -12,30 +26,21 @@ for (let r = 0; r < 17; r++) {
         const rowNum = 9 - Math.floor(r / 2);
 
         if (isEvenRow && isEvenCol) {
-
             const coord = `${colLetter}${rowNum}`;
             div.className = 'cell';
             div.dataset.coord = coord;
-            div.textContent = coord;
             div.addEventListener('click', () => sendMove(coord));
-
         } else if (isEvenRow && !isEvenCol) {
-
             div.className = 'groove-v';
             div.dataset.wall = `${colLetter}${rowNum}v`;
             div.addEventListener('click', () => sendMove(`${colLetter}${rowNum}v`));
-
         } else if (!isEvenRow && isEvenCol) {
-
             div.className = 'groove-h';
             div.dataset.wall = `${colLetter}${rowNum}h`;
             div.addEventListener('click', () => sendMove(`${colLetter}${rowNum}h`));
-
         } else {
-
             div.className = 'groove-x';
             div.dataset.cross = `${colLetter}${rowNum}`;
-
         }
 
         boardEl.appendChild(div);
@@ -43,7 +48,6 @@ for (let r = 0; r < 17; r++) {
 }
 
 function renderBoard(state) {
-
     document.querySelectorAll('.pawn-r, .pawn-b').forEach(el => el.remove());
     document.querySelectorAll('.wall-placed').forEach(el => el.classList.remove('wall-placed'));
 
@@ -62,12 +66,12 @@ function renderBoard(state) {
             const pawn = document.createElement('div');
             pawn.className = 'pawn-b';
             cell.appendChild(pawn);
-            }
         }
+    }
 
     if (Array.isArray(state.walls)) {
         state.walls.forEach(w => highlightWall(w, true));
-        }
+    }
 }
 
 function highlightWall(notation, placed = false) {
@@ -77,20 +81,16 @@ function highlightWall(notation, placed = false) {
     const colIdx = cols.indexOf(col);
 
     if (dir === 'v') {
-
         const g1 = document.querySelector(`.groove-v[data-wall="${col}${row}v"]`);
         const g2 = document.querySelector(`.groove-v[data-wall="${col}${row - 1}v"]`);
         const cross = document.querySelector(`.groove-x[data-cross="${col}${row}"]`);
         [g1, g2, cross].forEach(el => el && placed && el.classList.add('wall-placed'));
-
     } else if (dir === 'h') {
-
         const nextCol = cols[colIdx + 1];
         const g1 = document.querySelector(`.groove-h[data-wall="${col}${row}h"]`);
         const g2 = document.querySelector(`.groove-h[data-wall="${nextCol}${row}h"]`);
         const cross = document.querySelector(`.groove-x[data-cross="${col}${row}"]`);
         [g1, g2, cross].forEach(el => el && placed && el.classList.add('wall-placed'));
-
     }
 }
 
