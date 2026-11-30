@@ -275,12 +275,15 @@
 
                         $game = $this->gateway->getGameByUser($user["uid"]);
 
-                        if($game){
+                        if(!empty($game) && $game["elapsed_seconds"] < 600){
                             http_response_code(409);
                             echo json_encode(["message" => "User is already participating in a game"]);
                             return;
+                        }elseif(!empty($game)){
+                            if($game["status"] === "playing"){
+                                $game = $this->gateway->expireGame($game["id"]);
+                            }
                         }
-
                         $game = $this->gateway->createGame($user["uid"], $data["color"]);
 
                         if(!$game){

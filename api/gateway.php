@@ -239,6 +239,21 @@
             return $rows;
         }
 
+        public function expireGame(int $id): ?int{
+             $sql = "UPDATE games 
+                    SET status = 'finished'
+                    WHERE id = ?;"
+            ;
+
+            $stmt = $this->conn->prepare($sql);
+            $stmt->bind_param("i", $id);
+            $stmt ->execute();
+
+            $rows = $stmt->affected_rows;
+
+            return $rows;
+        }
+
         public function playMove(int $id, string $newState, string $newStatus, ?string $winner, ?string $winneruid){
             
             $sql = "UPDATE games
