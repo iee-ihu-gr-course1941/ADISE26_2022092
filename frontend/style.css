@@ -5,7 +5,7 @@
 
 .dropdown-content {
     display: none;
-    position: absolute;
+    position: static;
     min-width: 160px;
     z-index: 100;
     border: 1px solid;
