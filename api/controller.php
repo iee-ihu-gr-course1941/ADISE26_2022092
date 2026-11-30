@@ -172,10 +172,12 @@
 
                         $game = $this->gateway->getGameByUser($user["uid"]);
 
-                        if($game){
+                        if(!empty($game) && (int)$game["elapsed_seconds"] < 600){
                             http_response_code(409);
-                            echo json_encode(["message" => "This User is Arleady In-Game or Waiting"]);
+                            echo json_encode(["message" => "This User is Already In-Game or Waiting"]);
                             return;
+                        }elseif(!empty($game)){
+                            $this->gateway->expireGame((int)$game["id"]);
                         }
 
                         $game = $this->gateway->getGame($id);
@@ -286,9 +288,7 @@
                             echo json_encode(["message" => "User is already participating in a game"]);
                             return;
                         }elseif(!empty($game)){
-                            if($game["status"] === "playing"){
-                                $game = $this->gateway->expireGame($game["id"]);
-                            }
+                           $this->gateway->expireGame($game["id"]);
                         }
                         $game = $this->gateway->createGame($user["uid"], $data["color"]);
 
@@ -451,36 +451,50 @@
             $seconds = (int) $game["elapsed_seconds"];
 
             if($seconds > 600){
-                //timeout
-                $board = new quoridor($game["board_state"]);
+                if($game["status"] === "playing"){
 
-                $activeColor = $board->getActiveColor();
                 
-                if($activeColor === "r"){
-                    $winnerColor = "b";
-                    $winneruid = $game["blue"]; 
-                }else{
-                    $winnerColor = "r";
-                    $winneruid = $game["red"];
-                }
+                    //timeout
+                    $board = new quoridor($game["board_state"]);
 
-                $rows = $this->gateway->finishGame($game["id"],$winnerColor,$winneruid);
-
-                $updgame = $this->gateway->getGame($game["id"]);
-
-                if($rows === 0){
-                    http_response_code(403);
-                    echo json_encode([
-                        "message" => "This game has expired and no winner was set",
-                        "game" => $updgame
-                        ]);
-                    return;
-                }else{
+                    $activeColor = $board->getActiveColor();
                     
+                    if($activeColor === "r"){
+                        $winnerColor = "b";
+                        $winneruid = $game["blue"]; 
+                    }else{
+                        $winnerColor = "r";
+                        $winneruid = $game["red"];
+                    }
+
+                    $rows = $this->gateway->finishGame($game["id"],$winnerColor,$winneruid);
+
+                    $updgame = $this->gateway->getGame($game["id"]);
+
+                    if($rows === 0){
+                        http_response_code(403);
+                        echo json_encode([
+                            "message" => "This game has expired and no winner was set",
+                            "game" => $updgame
+                            ]);
+                        return;
+                    }
 
                     http_response_code(200);
                     echo json_encode([
                         "message" => "This game has expired",
+                        "game" => $updgame
+                    ]);
+                    return;
+
+
+                }else{
+                    $this->gateway->expireGame((int)$game["id"]);
+                    $updgame = $this->gateway->getGame((int)$game["id"]);
+
+                    http_response_code(200);
+                    echo json_encode([
+                        "message" => "This waiting game has expired",
                         "game" => $updgame
                     ]);
                     return;
