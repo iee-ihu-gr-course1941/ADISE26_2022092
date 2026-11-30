@@ -12,6 +12,7 @@
     <title>Home</title>
 </head>
 <body>
+    <h1>Home</h1>
     <form method="POST">
         <div>
             <a href="home.php">Home</a>
