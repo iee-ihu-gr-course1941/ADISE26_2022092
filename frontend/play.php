@@ -18,6 +18,7 @@
 
     $createstatus = "";
     $joinstatus = "";
+    $deletestatus = "";
 
     if($_SERVER["REQUEST_METHOD"] === "POST"){
 
@@ -85,6 +86,36 @@
                     exit;
                 }
             }
+        }elseif($action === "delete"){
+            $gameid = $_POST["gameid"] ?? "";
+
+            if(empty($gameid)){
+                $deletestatus = "No waiting game to delete";
+                curl_close($ch);
+            }else{
+                curl_setopt_array($ch, [
+                    CURLOPT_URL => "$apiurl/games/$gameid",
+                    CURLOPT_POST => true,
+                    CURLOPT_HTTPHEADER => [
+                        "Accept: application/json",
+                        "Content-Type: application/json",
+                        "X-Token: $token",
+                        "X-HTTP-Method-Override: DELETE"
+                    ]
+                ]);
+
+                $response = curl_exec($ch);
+                $code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                curl_close($ch);
+
+                $data = json_decode($response, true);
+
+                if($code === 200){
+                    $deletestatus = $data["message"] ?? "Game Deleted Successfully";
+                }else{
+                    $deletestatus = $data["message"] ?? "Could Not Delete Game";
+                }
+            }
         }
     }
 
@@ -110,6 +141,14 @@
             $games = [];
         }else{
             $games = $decoded["games"];
+        }
+    }
+
+    $userWaitingGame = null;
+    foreach($games as $g){
+        if(is_array($g) && isset($g["id"]) && ($g["red"] === $uid || $g["blue"] === $uid)){
+            $userWaitingGame = $g;
+            break;
         }
     }
 ?>
@@ -175,6 +214,15 @@
             <?php endif; ?>
         </div>
     </form>
+
+    <?php if($userWaitingGame !== null): ?>
+        <form id="deleteform" method="POST">
+            <input type="hidden" name="action" value="delete">
+            <input type="hidden" name="gameid" value="<?= htmlspecialchars((string) $userWaitingGame["id"]) ?>">
+            <button>Delete Waiting Game (#<?= htmlspecialchars((string) $userWaitingGame["id"]) ?>)</button>
+        </form>
+    <?php endif; ?>
+    <p id="deletestatus"><?= htmlspecialchars($deletestatus) ?></p>
 
     <script src="dropdown.js"></script>
 </body>

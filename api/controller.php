@@ -233,6 +233,12 @@
                             return;
                         }
 
+                        if($game["status"] !== "waiting"){
+                            http_response_code(403);
+                            echo json_encode(["message" => "Cant delete an in-progress game or a finished game"]);
+                            return;
+                        }
+
                         if($game["red"] !== $user["uid"] && $game["blue"] !== $user["uid"]){
                             http_response_code(403);
                             echo json_encode(["message" => "Could Not Delete Game"]);
