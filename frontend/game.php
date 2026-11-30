@@ -67,6 +67,8 @@
         }
     }
 
+    
+
     if($game === null){
         $ch = require __DIR__ . "/../curlinit.php";
 
@@ -101,6 +103,11 @@
             "status" => $game["status"] ?? "none",
             "board_state" => $game["board_state"] ?? ""
         ]);
+        exit;
+    }
+
+    if ($game === null) {
+        header("Location: play.php");
         exit;
     }
 

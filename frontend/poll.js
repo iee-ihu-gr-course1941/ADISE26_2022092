@@ -1,6 +1,8 @@
 (() => {
     const board = document.getElementById("board");
-    if (!board || board.dataset.poll !== "1") return;
+    if (!board || board.dataset.poll !== "1"){
+        return;
+    } 
 
     const currentState = board.dataset.state;
     const currentStatus = board.dataset.status;
@@ -10,6 +12,12 @@
             const res = await fetch("game.php?poll=1", { cache: "no-store" });
             if (!res.ok) return;
             const data = await res.json();
+
+            if (data.status === "none") {
+                clearInterval(timer);
+                window.location.href = "play.php";
+                return;
+            }
 
             if (data.board_state !== currentState || data.status !== currentStatus) {
                 clearInterval(timer);
