@@ -17,7 +17,7 @@
     $createstatus = "";
     $joinstatus = "";
     $deletestatus = "";
-    $selectedUid = "";
+    $selectedUid = $uid;
 
     if($_SERVER["REQUEST_METHOD"] === "POST"){
 
@@ -141,13 +141,9 @@
         $users = $decodedUsers["users"] ?? [];
     }
 
-    $historyUrl = ($selectedUid !== "")
-        ? "$apiurl/matchhistory/" . urlencode($selectedUid)
-        : "$apiurl/matchhistory";
-
     $ch = require __DIR__ . "/../curlinit.php";
     curl_setopt_array($ch, [
-        CURLOPT_URL => $historyUrl,
+        CURLOPT_URL => "$apiurl/matchhistory/" . urlencode($uid),
         CURLOPT_HTTPHEADER => [
             "Content-Type: application/json",
             "X-Token: $token"
