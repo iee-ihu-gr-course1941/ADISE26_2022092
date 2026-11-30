@@ -206,7 +206,7 @@
 <body>
     <h1>Play</h1>
     <div>
-        <a href="home.php">Home</a>
+        <a href="index.php">Home</a>
         <a href="play.php">Play</a>
         <a href="matchhistory.php">Match History</a>
         <a href="about.php">About</a>
@@ -260,7 +260,7 @@
     <form id="historyform" method="POST">
         <input type="hidden" name="action" value="history">
         <input type="hidden" name="uid" class="dropdown-value" value="<?= htmlspecialchars($selectedUid) ?>">
-        
+
         <div>
             <h2>Match History <?= $selectedUid !== "" ? "(" . htmlspecialchars($selectedUid) . ")" : "" ?></h2>
             <?php if(empty($historyGames)): ?>

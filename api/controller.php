@@ -511,6 +511,17 @@
                             return;
                         }
 
+                        if ($game["status"] === "waiting") {
+                            $this->gateway->deleteGame((int)$id);
+
+                            http_response_code(200);
+                            echo json_encode([
+                                "message" => "Waiting game cancelled",
+                                "game" => null
+                            ]);
+                            break;
+                        }
+
                         $winnerColor = ($game["red"] === $user["uid"]) ? "b" : "r";
                         $winneruid = ($winnerColor === "r") ? $game["red"] : $game["blue"];
 
