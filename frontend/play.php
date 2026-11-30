@@ -210,6 +210,7 @@
         <a href="play.php">Play</a>
         <a href="matchhistory.php">Match History</a>
         <a href="about.php">About</a>
+        <a href="game.php">Game</a>
     </div>
 
     <form id="createform" method="POST">
