@@ -7,7 +7,14 @@
     display: none;
     position: absolute;
     min-width: 160px;
+    z-index: 100;
     border: 1px solid;
+}
+
+.dropdown-item {
+    margin: 0;
+    padding: 8px 12px;
+    cursor: pointer;
 }
 
 .dropdown-content.show {
