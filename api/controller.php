@@ -441,7 +441,7 @@
                 return;
             }
 
-            if($method !== "GET" && $game["status"] !== "playing"){
+            if($method === "POST" && $game["status"] !== "playing"){
                 http_response_code(409);
                 echo json_encode(["message" => "This game is not in play"]);
                 return;
