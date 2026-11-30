@@ -260,25 +260,9 @@
     <form id="historyform" method="POST">
         <input type="hidden" name="action" value="history">
         <input type="hidden" name="uid" class="dropdown-value" value="<?= htmlspecialchars($selectedUid) ?>">
-
-        <div class="dropdown">
-            <button type="button" class="dropdownbtn">
-                <?= $selectedUid !== "" ? htmlspecialchars($selectedUid) : "Select User" ?>
-            </button>
-            <div class="dropdown-content dropdownmenu">
-                <p class="dropdown-item" data-id="">All Users</p>
-                <?php foreach ($users as $u): ?>
-                    <p class="dropdown-item" data-id="<?= htmlspecialchars($u["uid"]) ?>">
-                        <?= htmlspecialchars($u["uid"]) ?>, Wins: <?= (int)$u["wins"] ?>
-                    </p>
-                <?php endforeach; ?>
-            </div>
-        </div>
-
-        <button type="submit">Show History</button>
-
+        
         <div>
-        <h2>Match History <?= $selectedUid !== "" ? "(" . htmlspecialchars($selectedUid) . ")" : "" ?></h2>
+            <h2>Match History <?= $selectedUid !== "" ? "(" . htmlspecialchars($selectedUid) . ")" : "" ?></h2>
             <?php if(empty($historyGames)): ?>
                 <p><?= htmlspecialchars($historyMessage ?: "No Games Recorded") ?></p>
             <?php else: ?>
