@@ -14,13 +14,14 @@
 
     require_once __DIR__ . "/../config.php";
 
-    $ch = require __DIR__ . "/../curlinit.php";
-
     $createstatus = "";
     $joinstatus = "";
     $deletestatus = "";
+    $selectedUid = "";
 
     if($_SERVER["REQUEST_METHOD"] === "POST"){
+
+        $ch = require __DIR__ . "/../curlinit.php";
 
         $action = $_POST["action"] ?? "";
 
@@ -116,7 +117,52 @@
                     $deletestatus = $data["message"] ?? "Could Not Delete Game";
                 }
             }
+        }elseif($action === "history"){
+            $selectedUid = trim($_POST["uid"] ?? "");
+            curl_close($ch);
         }
+    }
+
+    $ch = require __DIR__ . "/../curlinit.php";
+    curl_setopt_array($ch, [
+        CURLOPT_URL => "$apiurl/users",
+        CURLOPT_HTTPHEADER => [
+            "Content-Type: application/json",
+            "X-Token: $token"
+        ],
+    ]);
+    $resUsers = curl_exec($ch);
+    $codeUsers = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    $users = [];
+    if($resUsers !== false && $codeUsers === 200){
+        $decodedUsers = json_decode($resUsers, true);
+        $users = $decodedUsers["users"] ?? [];
+    }
+
+    $historyUrl = ($selectedUid !== "")
+        ? "$apiurl/matchhistory/" . urlencode($selectedUid)
+        : "$apiurl/matchhistory";
+
+    $ch = require __DIR__ . "/../curlinit.php";
+    curl_setopt_array($ch, [
+        CURLOPT_URL => $historyUrl,
+        CURLOPT_HTTPHEADER => [
+            "Content-Type: application/json",
+            "X-Token: $token"
+        ],
+    ]);
+    $resHistory = curl_exec($ch);
+    $codeHistory = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    $historyGames = [];
+    $historyMessage = "";
+    if($resHistory !== false && $codeHistory === 200){
+        $decodedHistory = json_decode($resHistory, true);
+        $historyGames = $decodedHistory["games"] ?? [];
+        $historyMessage = $decodedHistory["message"] ?? "";
     }
 
     $ch = require __DIR__ . "/../curlinit.php";
@@ -213,6 +259,46 @@
                 </div>
             <?php endif; ?>
         </div>
+    </form>
+
+    <form id="historyform" method="POST">
+        <input type="hidden" name="action" value="history">
+        <input type="hidden" name="uid" class="dropdown-value" value="<?= htmlspecialchars($selectedUid) ?>">
+
+        <div class="dropdown">
+            <button type="button" class="dropdownbtn">
+                <?= $selectedUid !== "" ? htmlspecialchars($selectedUid) : "Select User" ?>
+            </button>
+            <div class="dropdown-content dropdownmenu">
+                <p class="dropdown-item" data-id="">All Users</p>
+                <?php foreach ($users as $u): ?>
+                    <p class="dropdown-item" data-id="<?= htmlspecialchars($u["uid"]) ?>">
+                        <?= htmlspecialchars($u["uid"]) ?>, Wins: <?= (int)$u["wins"] ?>
+                    </p>
+                <?php endforeach; ?>
+            </div>
+        </div>
+
+        <button type="submit">Show History</button>
+
+        <div>
+        <h2>Match History <?= $selectedUid !== "" ? "(" . htmlspecialchars($selectedUid) . ")" : "" ?></h2>
+            <?php if(empty($historyGames)): ?>
+                <p><?= htmlspecialchars($historyMessage ?: "No Games Recorded") ?></p>
+            <?php else: ?>
+                <?php foreach($historyGames as $hg): ?>
+                    <p>
+                        Game ID: <?= (int)$hg["id"] ?>,
+                        Status: <?= htmlspecialchars($hg["status"]) ?>,
+                        Created At: <?= htmlspecialchars($hg["created_at"]) ?>,
+                        Red: <?= htmlspecialchars($hg["red"] ?? "N/A") ?>,
+                        Blue: <?= htmlspecialchars($hg["blue"] ?? "N/A") ?>,
+                        Winner: <?= htmlspecialchars($hg["winner"] ?? "None") ?>
+                    </p>
+                <?php endforeach; ?>
+            <?php endif; ?>
+        </div>
+
     </form>
 
     <?php if($userWaitingGame !== null): ?>
