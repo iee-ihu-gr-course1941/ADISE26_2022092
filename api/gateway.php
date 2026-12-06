@@ -203,7 +203,7 @@
         }
 
         public function getAllMatchHistory() : ?array{
-            $sql = "SELECT * FROM games WHERE status = 'finished';";
+            $sql = "SELECT * FROM games WHERE status = 'finished' ORDER BY created_at DESC;" ;
 
             $stmt = $this->conn->query($sql);
 
