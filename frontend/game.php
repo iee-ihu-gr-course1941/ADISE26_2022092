@@ -71,9 +71,10 @@
 
     if($game === null){
         $ch = require __DIR__ . "/../curlinit.php";
+        $endpoint = !empty($_GET["id"]) ? "$apiurl/games/" . (int)$_GET["id"] : "$apiurl/play";
 
         curl_setopt_array($ch, [
-            CURLOPT_URL => "$apiurl/play",
+            CURLOPT_URL => $endpoint,
             CURLOPT_HTTPHEADER => [
                 "Accept: application/json",
                 "X-Token: $token" 
@@ -86,14 +87,19 @@
 
         $data = json_decode($response, true);
 
-        if($httpcode === 200 && !empty($data["game"])){
-            $game = $data["game"];
+        if ($httpcode === 200) {
+            $game = $data["game"] ?? (!empty($data["id"]) ? $data : null);
+        }
 
-            if(empty($statusmsg)){
+        if ($game !== null) {
+            if ($game["status"] === "finished" && !empty($game["winner"])) {
+                $winneruid = ($game["winner"] === "r") ? $game["red"] : $game["blue"];
+                $statusmsg = ($winneruid === $uid) ? "You win!" : "You lost!";
+            } elseif (empty($statusmsg)) {
                 $statusmsg = "Game #{$game['id']} ({$game['status']})";
             }
-        }elseif(empty($statusmsg)){
-            $statusmsg = $data["message"];
+        } elseif (empty($statusmsg)) {
+            $statusmsg = $data["message"] ?? "";
         }
     }
 
@@ -101,7 +107,8 @@
         header("Content-Type: application/json; charset=UTF-8");
         echo json_encode([
             "status" => $game["status"] ?? "none",
-            "board_state" => $game["board_state"] ?? ""
+            "board_state" => $game["board_state"] ?? "",
+            "message" => $statusmsg
         ]);
         exit;
     }
@@ -164,6 +171,7 @@
         <div class="board-coords">
             <div class="row-labels" id="row-labels"></div>
             <div id="board"
+                data-id="<?= $game['id'] ?? '' ?>"
                 data-red="<?=$redPos ?>"
                 data-blue="<?= $bluePos ?>"
                 data-hwalls="<?= implode(",", $hWalls) ?>"

@@ -480,11 +480,17 @@
                         return;
                     }
 
+                    $message = ($winneruid === $user["uid"])
+                        ? "Opponent timed out - You win!"
+                        : "Time expired - You lost!"
+                    ;
+
                     http_response_code(200);
                     echo json_encode([
-                        "message" => "This game has expired",
+                        "message" => $message,
                         "game" => $updgame
                     ]);
+
                     return;
 
 
@@ -531,7 +537,7 @@
 
                         http_response_code(200);
                         echo json_encode([
-                            "message" => "Game forfeited",
+                            "message" => "Game forfeited - You Lost!",
                             "game" => $updgame
                         ]);
 
@@ -588,9 +594,16 @@
 
                     case "GET":
 
+                        $message = "Active game fetched";
+
+                        if ($game["status"] === "finished" && !empty($game["winner"])) {
+                            $winneruid = ($game["winner"] === "r") ? $game["red"] : $game["blue"];
+                            $message = ($winneruid === $user["uid"]) ? "You win!" : "You lost!";
+                        }
+
                         http_response_code(200);
                         echo json_encode([
-                            "message" => "Active game fetched",
+                            "message" => $message,
                             "game" => $game
                         ]);
                         break;
