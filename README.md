@@ -1,7 +1,7 @@
 # ADISE26_2022092
 This is an RESTful API that serves a Quoridor game where two human players can play with each other
 
-All the end points must include the `X-Token` Header with the token every user receives
+All the end points must include the `X-Token` Header with the token every user receives.
 
 ## API ENDPOINTS
 | Method | URL | Payload / Body | Description |
@@ -41,7 +41,7 @@ row 5  |    [e4]     |     f4      |
        +-------------+-------------+
 
          col 4 (e)     col 5 (f)
-       +-------------+-------------+
+       +------------++-------------+
 row 4  |     e5     ||     f5      |
        +------------||-------------+  <-- "e4v" blocks e5<->f5 and e4<->f4
 row 5  |    [e4]    ||     f4      |
