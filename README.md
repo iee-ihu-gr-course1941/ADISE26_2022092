@@ -3,7 +3,7 @@ This is an RESTful API that serves a Quoridor game where two human players can p
 
 All the end points must include the `X-Token` Header with the token every user receives.
 
-Link: https://users.iee.ihu.gr/~michlits/ADISE26_2022092/frontend/play.php 
+Link: https://users.iee.ihu.gr/~michlits/ADISE26_2022092/frontend/index.php 
 
 ## API ENDPOINTS
 | Method | URL | Payload / Body | Description |
