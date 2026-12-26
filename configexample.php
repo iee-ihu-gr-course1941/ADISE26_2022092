@@ -7,4 +7,7 @@
     $socket = "path to mysql.sock";
     $client_id = "your_client_id to call api";
     $client_id_secret = "your_client_id_secret to call api";
+
+    $apiurl = "";
+
 ?>
